@@ -2,16 +2,18 @@ import { Link } from 'react-router'
 import { StatusBadge } from '../../components/StatusBadge'
 import { formatDaysUntil, formatWindow } from '../../domain/format'
 import type { ParticipantRow } from '../../domain/participantList'
+import type { DashboardLinkState } from '../../navigation'
 
 type ParticipantTableProps = {
   rows: ParticipantRow[]
   caption: string
+  linkState: DashboardLinkState
 }
 
 const th = 'px-4 py-2 text-left text-xs font-semibold tracking-wide text-slate-600 uppercase'
 const td = 'px-4 py-3 align-top text-sm'
 
-export function ParticipantTable({ rows, caption }: ParticipantTableProps) {
+export function ParticipantTable({ rows, caption, linkState }: ParticipantTableProps) {
   return (
     <table className="w-full border-collapse overflow-hidden rounded-lg border border-slate-200 bg-white">
       <caption className="sr-only">{caption}</caption>
@@ -43,6 +45,7 @@ export function ParticipantTable({ rows, caption }: ParticipantTableProps) {
             <td className={td}>
               <Link
                 to={`/participants/${row.id}`}
+                state={linkState}
                 className="font-medium text-blue-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-blue-600"
               >
                 {row.name}

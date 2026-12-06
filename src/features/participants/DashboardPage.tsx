@@ -1,4 +1,5 @@
 import { useDeferredValue, useMemo } from 'react'
+import { useLocation } from 'react-router'
 import { EmptyState } from '../../components/EmptyState'
 import { ErrorState } from '../../components/ErrorState'
 import { Skeleton } from '../../components/Skeleton'
@@ -13,6 +14,7 @@ import {
 } from '../../domain/participantList'
 import { useParticipantFilters } from '../../hooks/useParticipantFilters'
 import { useParticipants } from '../../hooks/useParticipants'
+import type { DashboardLinkState } from '../../navigation'
 import { FilterBar } from './FilterBar'
 import { ParticipantCards } from './ParticipantCards'
 import { ParticipantTable } from './ParticipantTable'
@@ -30,6 +32,8 @@ export function DashboardPage() {
   // The input shows `search` immediately; filtering uses the deferred copy,
   // so React can keep typing responsive and re-filter in the background.
   const deferredSearch = useDeferredValue(filters.search)
+  const location = useLocation()
+  const linkState: DashboardLinkState = { dashboardSearch: location.search }
 
   const data = state.status === 'success' ? state.data : null
 
@@ -118,11 +122,12 @@ export function DashboardPage() {
               <div className="hidden md:block">
                 <ParticipantTable
                   rows={visibleRows}
+                  linkState={linkState}
                   caption={`Participants, sorted by ${SORT_CAPTIONS[filters.sortBy]}`}
                 />
               </div>
               <div className="md:hidden">
-                <ParticipantCards rows={visibleRows} />
+                <ParticipantCards rows={visibleRows} linkState={linkState} />
               </div>
             </>
           )}

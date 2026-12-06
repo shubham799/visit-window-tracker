@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import seed from '../data/seed.json'
+import { isNotFoundError } from './errors'
 import { addNote, completeVisit, getParticipant, getParticipants, getStudies } from './mockApi'
 
 // Fake timers let tests skip the simulated network delay.
@@ -37,7 +38,9 @@ describe('mockApi', () => {
   })
 
   it('rejects with a "not found" error for an unknown id', async () => {
-    await expect(settle(getParticipant('P-9999'))).rejects.toThrow('Participant P-9999 not found.')
+    const result = settle(getParticipant('P-9999'))
+    await expect(result).rejects.toThrow('Participant P-9999 not found.')
+    expect(isNotFoundError(await result.catch((e: unknown) => e))).toBe(true)
   })
 
   it('persists a completed visit for later calls', async () => {
@@ -70,6 +73,15 @@ describe('mockApi', () => {
     const first = await settle(getParticipant('P-0003'))
     first.name = 'Changed'
     expect((await settle(getParticipant('P-0003'))).name).not.toBe('Changed')
+  })
+
+  it('fails only saving calls when the URL has ?failSave=1', async () => {
+    window.history.replaceState(null, '', '/?failSave=1')
+    await expect(settle(getParticipant('P-0004'))).resolves.toMatchObject({ id: 'P-0004' })
+    await expect(settle(addNote('P-0004', 'Hello'))).rejects.toThrow('failSave=1')
+    await expect(settle(completeVisit('P-0004', 'onc-v4', '2026-12-07'))).rejects.toThrow(
+      'failSave=1',
+    )
   })
 
   it('fails every call when the URL has ?fail=1', async () => {

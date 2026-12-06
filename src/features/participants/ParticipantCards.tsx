@@ -2,9 +2,16 @@ import { Link } from 'react-router'
 import { StatusBadge } from '../../components/StatusBadge'
 import { formatDaysUntil, formatWindow } from '../../domain/format'
 import type { ParticipantRow } from '../../domain/participantList'
+import type { DashboardLinkState } from '../../navigation'
 
 /** Narrow-screen version of ParticipantTable: same data, stacked. */
-export function ParticipantCards({ rows }: { rows: ParticipantRow[] }) {
+export function ParticipantCards({
+  rows,
+  linkState,
+}: {
+  rows: ParticipantRow[]
+  linkState: DashboardLinkState
+}) {
   return (
     <ul className="space-y-3">
       {rows.map((row) => (
@@ -13,6 +20,7 @@ export function ParticipantCards({ rows }: { rows: ParticipantRow[] }) {
             <div>
               <Link
                 to={`/participants/${row.id}`}
+                state={linkState}
                 className="font-medium text-blue-700 underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-blue-600"
               >
                 {row.name}

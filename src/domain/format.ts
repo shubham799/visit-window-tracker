@@ -42,3 +42,29 @@ export function formatDaysUntil(days: number | null): string {
   const unit = n === 1 ? 'day' : 'days'
   return days > 0 ? `in ${n} ${unit}` : `${n} ${unit} ago`
 }
+
+const mediumDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+/** "21 Nov 2026" */
+export function formatMediumDate(date: IsoDate): string {
+  return mediumDate.format(toDate(date))
+}
+
+// Note timestamps are real moments, so they're shown in the viewer's timezone.
+const dateTime = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  hour: '2-digit',
+  minute: '2-digit',
+})
+
+/** "5 Dec 2026, 10:15" for a full ISO timestamp. */
+export function formatDateTime(timestamp: string): string {
+  return dateTime.format(new Date(timestamp))
+}
