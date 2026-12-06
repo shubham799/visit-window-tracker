@@ -17,7 +17,7 @@ export function EmptyState({ title, description, action, children }: EmptyStateP
         <button
           type="button"
           onClick={action.onClick}
-          className="mt-4 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-900 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          className="mt-4 rounded-md border border-slate-500 bg-white min-h-11 px-3 py-1.5 md:min-h-0 text-sm font-medium text-slate-900 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
           {action.label}
         </button>

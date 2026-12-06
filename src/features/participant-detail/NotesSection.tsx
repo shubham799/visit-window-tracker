@@ -39,7 +39,7 @@ export function NotesSection({ notes, saving, error, onAddNote }: NotesSectionPr
           value={text}
           onChange={(e) => setText(e.target.value)}
           aria-describedby={counterId}
-          className="block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600"
+          className="block w-full rounded-md border border-slate-500 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600"
         />
         <div className="flex items-center justify-between gap-2">
           <p id={counterId} className="text-xs text-slate-600">
@@ -48,7 +48,7 @@ export function NotesSection({ notes, saving, error, onAddNote }: NotesSectionPr
           <button
             type="submit"
             disabled={isEmpty || saving}
-            className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="rounded-md bg-slate-900 min-h-11 px-3 py-1.5 md:min-h-0 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             {saving ? 'Saving…' : 'Add note'}
           </button>
@@ -66,7 +66,7 @@ export function NotesSection({ notes, saving, error, onAddNote }: NotesSectionPr
         <ul className="space-y-2">
           {newestFirst.map((note) => (
             <li key={note.id} className="rounded-lg border border-slate-200 bg-white p-3 text-sm">
-              <p className="whitespace-pre-line">{note.text}</p>
+              <p className="wrap-break-word whitespace-pre-line">{note.text}</p>
               <p className="mt-1 text-xs text-slate-500">
                 <time dateTime={note.createdAt}>{formatDateTime(note.createdAt)}</time>
               </p>

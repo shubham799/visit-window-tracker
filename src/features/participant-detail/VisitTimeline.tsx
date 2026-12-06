@@ -60,7 +60,7 @@ export function VisitTimeline({ visits, onMarkCompleted }: VisitTimelineProps) {
             <button
               type="button"
               onClick={(e) => onMarkCompleted(visit, e.currentTarget)}
-              className="mt-3 rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+              className="mt-3 rounded-md bg-slate-900 min-h-11 px-3 py-1.5 md:min-h-0 text-sm font-medium text-white hover:bg-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
               {/* Visible text stays short; screen readers hear "Mark Visit 3 completed". */}
               Mark <span className="sr-only">{visit.name}</span> completed

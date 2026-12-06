@@ -48,6 +48,20 @@ describe('Navigating between pages', () => {
     expect(within(screen.getByRole('table')).getByRole('link', { name })).toBeInTheDocument()
   })
 
+  it('moves focus to the main content on a page change, but not on load or filter change', async () => {
+    const user = userEvent.setup()
+    renderRoute('/')
+    await screen.findByRole('table')
+    expect(document.body).toHaveFocus()
+
+    const status = screen.getByLabelText('Status')
+    await user.selectOptions(status, 'overdue')
+    expect(status).toHaveFocus()
+
+    await user.click(within(screen.getByRole('table')).getAllByRole('link')[0])
+    expect(screen.getByRole('main')).toHaveFocus()
+  })
+
   it('goes back to the unfiltered dashboard when a participant was opened directly', async () => {
     renderRoute('/participants/P-0001')
 

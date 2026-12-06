@@ -69,7 +69,7 @@ export function CompleteVisitDialog(props: CompleteVisitDialogProps) {
         if (saving) e.preventDefault()
       }}
       onClose={onClose}
-      className="m-auto w-full max-w-md rounded-lg p-0 shadow-xl backdrop:bg-slate-900/50"
+      className="m-auto w-[calc(100%-2rem)] max-w-md rounded-lg p-0 shadow-xl backdrop:bg-slate-900/50"
     >
       <form
         className="space-y-4 p-6"
@@ -100,7 +100,7 @@ export function CompleteVisitDialog(props: CompleteVisitDialogProps) {
             onChange={(e) => setDate(e.target.value)}
             aria-describedby={hintId}
             aria-invalid={validationError !== null}
-            className="mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600"
+            className="mt-1 block w-full rounded-md border border-slate-500 min-h-11 px-3 py-2 text-sm md:min-h-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600"
           />
         </div>
 
@@ -129,14 +129,14 @@ export function CompleteVisitDialog(props: CompleteVisitDialogProps) {
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium hover:bg-slate-50 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="rounded-md border border-slate-500 min-h-11 px-3 py-1.5 md:min-h-0 text-sm font-medium hover:bg-slate-50 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving || validationError !== null}
-            className="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            className="rounded-md bg-slate-900 min-h-11 px-3 py-1.5 md:min-h-0 text-sm font-medium text-white hover:bg-slate-700 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             {saving ? 'Saving…' : 'Save'}
           </button>

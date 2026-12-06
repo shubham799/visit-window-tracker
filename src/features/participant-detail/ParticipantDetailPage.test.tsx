@@ -168,7 +168,6 @@ describe('ParticipantDetailPage', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument()
     expect(input).toHaveValue('2026-12-06')
     expect(within(dialog).getByRole('button', { name: 'Save' })).toBeEnabled()
-    expect(screen.getByText("Couldn't save the visit. Please try again.")).toBeInTheDocument()
     // Nothing changed on the page.
     expect(within(visitItem('Visit 2')).getByText('Due')).toBeInTheDocument()
   })

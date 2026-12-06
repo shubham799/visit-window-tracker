@@ -68,6 +68,7 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <title>Participants – Visit Window Tracker</title>
       <div>
         <h1 className="text-2xl font-semibold">Participants</h1>
         <p className="mt-1 text-sm text-slate-600">

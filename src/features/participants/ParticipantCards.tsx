@@ -17,7 +17,7 @@ export function ParticipantCards({
       {rows.map((row) => (
         <li key={row.id} className="rounded-lg border border-slate-200 bg-white p-4">
           <div className="flex items-start justify-between gap-3">
-            <div>
+            <div className="min-w-0 wrap-break-word">
               <Link
                 to={`/participants/${row.id}`}
                 state={linkState}

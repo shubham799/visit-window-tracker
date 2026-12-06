@@ -30,7 +30,7 @@ const SORT_LABELS: Record<SortBy, string> = {
 
 const labelClass = 'block text-sm font-medium text-slate-700'
 const controlClass =
-  'mt-1 block w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600'
+  'mt-1 block w-full rounded-md border border-slate-500 bg-white min-h-11 px-3 py-2 text-sm md:min-h-0 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-blue-600'
 
 export function FilterBar(props: FilterBarProps) {
   return (
@@ -49,7 +49,7 @@ export function FilterBar(props: FilterBarProps) {
           placeholder="Name or ID"
           value={props.search}
           onChange={(e) => props.onSearchChange(e.target.value)}
-          className={controlClass}
+          className={`${controlClass} placeholder:text-slate-500`}
         />
       </div>
       <div>
@@ -112,7 +112,7 @@ export function FilterBar(props: FilterBarProps) {
         <button
           type="button"
           onClick={props.onClear}
-          className="rounded-md px-3 py-2 text-sm font-medium text-blue-700 underline hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-blue-600"
+          className="min-h-11 rounded-md px-3 py-2 text-sm md:min-h-0 font-medium text-blue-700 underline hover:text-blue-900 focus-visible:outline-2 focus-visible:outline-blue-600"
         >
           Clear filters
         </button>

@@ -73,8 +73,8 @@ export function ParticipantDetailPage() {
       setVisitSave(IDLE)
       setDialog(null)
     } catch (error) {
+      // The dialog's role="alert" announces this; no page announcement too.
       setVisitSave({ saving: false, error: `Couldn't save the visit: ${errorText(error)}` })
-      setAnnouncement("Couldn't save the visit. Please try again.")
     }
   }
 
@@ -88,8 +88,8 @@ export function ParticipantDetailPage() {
       setAnnouncement('Note added.')
       return true
     } catch (error) {
+      // The form's role="alert" announces this; no page announcement too.
       setNoteSave({ saving: false, error: `Couldn't save the note: ${errorText(error)}` })
-      setAnnouncement("Couldn't save the note. Please try again.")
       return false
     }
   }
@@ -99,25 +99,43 @@ export function ParticipantDetailPage() {
     setVisitSave(IDLE)
   }
 
-  if (state.status === 'loading') return <LoadingState />
+  // React 19 moves <title> into <head>.
+  const title = <title>{`${id} – Visit Window Tracker`}</title>
+  // Until the name loads, the page's h1 is the ID.
+  const idHeading = <h1 className="text-2xl font-semibold wrap-break-word">Participant {id}</h1>
+
+  if (state.status === 'loading') {
+    return (
+      <>
+        {title}
+        <h1 className="sr-only">Participant {id}</h1>
+        <LoadingState />
+      </>
+    )
+  }
 
   if (state.status === 'error') {
-    if (isNotFoundError(state.error)) {
-      return (
-        <EmptyState
-          title="Participant not found"
-          description={`There is no participant with the ID "${id}".`}
-        >
-          <Link
-            to={backHref}
-            className="mt-4 inline-block text-sm font-medium text-blue-700 underline focus-visible:outline-2 focus-visible:outline-blue-600"
+    return (
+      <div className="space-y-6">
+        {title}
+        {idHeading}
+        {isNotFoundError(state.error) ? (
+          <EmptyState
+            title="Participant not found"
+            description={`There is no participant with the ID "${id}".`}
           >
-            Back to participants
-          </Link>
-        </EmptyState>
-      )
-    }
-    return <ErrorState message={state.error.message} onRetry={retry} />
+            <Link
+              to={backHref}
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-medium text-blue-700 underline md:min-h-0 focus-visible:outline-2 focus-visible:outline-blue-600"
+            >
+              Back to participants
+            </Link>
+          </EmptyState>
+        ) : (
+          <ErrorState message={state.error.message} onRetry={retry} />
+        )}
+      </div>
+    )
   }
 
   const { participant, study } = state.data
@@ -125,6 +143,7 @@ export function ParticipantDetailPage() {
 
   return (
     <div className="space-y-6">
+      {title}
       <ParticipantHeader
         participant={participant}
         study={study}
