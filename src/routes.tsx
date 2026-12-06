@@ -1,6 +1,6 @@
-import type { RouteObject } from 'react-router'
-import { Layout } from './components/Layout'
+import { Outlet, type RouteObject } from 'react-router'
 import { NotFound } from './components/NotFound'
+import { PageLayout } from './components/PageLayout'
 import { DashboardPage } from './features/participants/DashboardPage'
 import { ParticipantDetailPage } from './features/participant-detail/ParticipantDetailPage'
 
@@ -9,7 +9,12 @@ import { ParticipantDetailPage } from './features/participant-detail/Participant
 export const routes: RouteObject[] = [
   {
     path: '/',
-    element: <Layout />,
+    // Layout route: every page renders inside PageLayout via <Outlet />.
+    element: (
+      <PageLayout>
+        <Outlet />
+      </PageLayout>
+    ),
     children: [
       { index: true, element: <DashboardPage /> },
       { path: 'participants/:id', element: <ParticipantDetailPage /> },
