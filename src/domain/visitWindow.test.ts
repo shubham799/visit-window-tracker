@@ -32,6 +32,8 @@ const VISIT_3: VisitDefinition = {
   windowAfter: 3,
 }
 
+const SCHEDULE = [VISIT_1, VISIT_2, VISIT_3]
+
 function completedOn(visitId: string, completedDate: string): CompletedVisit {
   return { visitId, completedDate }
 }
@@ -42,7 +44,6 @@ function makeParticipant(overrides: Partial<Participant> = {}): Participant {
     name: 'Priya',
     studyId: 'ONC-101',
     day0Date: DAY0,
-    visits: [VISIT_1, VISIT_2, VISIT_3],
     completedVisits: [],
     adverseEvents: [],
     notes: [],
@@ -118,7 +119,7 @@ describe('getNextOpenVisit', () => {
     const participant = makeParticipant({
       completedVisits: [completedOn('v1', DAY0)],
     })
-    expect(getNextOpenVisit(participant, '2026-12-14')).toEqual({
+    expect(getNextOpenVisit(participant, SCHEDULE, '2026-12-14')).toEqual({
       visit: VISIT_2,
       status: 'due',
       window: { targetDate: '2026-12-15', windowStart: '2026-12-13', windowEnd: '2026-12-17' },
@@ -126,11 +127,9 @@ describe('getNextOpenVisit', () => {
   })
 
   it('does not depend on the order visits are listed in', () => {
-    const participant = makeParticipant({
-      visits: [VISIT_3, VISIT_2, VISIT_1],
-      completedVisits: [completedOn('v1', DAY0)],
-    })
-    expect(getNextOpenVisit(participant, '2026-12-14')?.visit.id).toBe('v2')
+    const participant = makeParticipant({ completedVisits: [completedOn('v1', DAY0)] })
+    const reversed = [VISIT_3, VISIT_2, VISIT_1]
+    expect(getNextOpenVisit(participant, reversed, '2026-12-14')?.visit.id).toBe('v2')
   })
 
   it('returns null when all visits are completed', () => {
@@ -141,7 +140,7 @@ describe('getNextOpenVisit', () => {
         completedOn('v3', '2026-12-29'),
       ],
     })
-    expect(getNextOpenVisit(participant, '2027-01-15')).toBeNull()
+    expect(getNextOpenVisit(participant, SCHEDULE, '2027-01-15')).toBeNull()
   })
 })
 
@@ -179,7 +178,8 @@ describe('getParticipantUrgency', () => {
   it('orders overdue, then due, then upcoming, then fully completed', () => {
     const shuffled = [allCompleted, upcoming, dueClosingLater, overdue, dueClosingSoon]
     const sorted = [...shuffled].sort(
-      (a, b) => getParticipantUrgency(a, today) - getParticipantUrgency(b, today),
+      (a, b) =>
+        getParticipantUrgency(a, SCHEDULE, today) - getParticipantUrgency(b, SCHEDULE, today),
     )
     expect(sorted.map((p) => p.id)).toEqual([
       'overdue',
@@ -196,8 +196,8 @@ describe('getParticipantUrgency', () => {
       day0Date: '2026-11-25', // window 7–11 Dec
       completedVisits: [completedOn('v1', '2026-11-25')],
     })
-    expect(getParticipantUrgency(overdue, today)).toBeLessThan(
-      getParticipantUrgency(recentlyOverdue, today),
+    expect(getParticipantUrgency(overdue, SCHEDULE, today)).toBeLessThan(
+      getParticipantUrgency(recentlyOverdue, SCHEDULE, today),
     )
   })
 })

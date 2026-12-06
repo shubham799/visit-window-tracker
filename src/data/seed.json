@@ -1,0 +1,1128 @@
+{
+  "studies": [
+    {
+      "id": "onc-101",
+      "name": "ONC-101",
+      "therapeuticArea": "Oncology",
+      "visits": [
+        {
+          "id": "onc-v1",
+          "name": "Visit 1",
+          "targetDay": 0,
+          "windowBefore": 0,
+          "windowAfter": 0
+        },
+        {
+          "id": "onc-v2",
+          "name": "Visit 2",
+          "targetDay": 14,
+          "windowBefore": 2,
+          "windowAfter": 2
+        },
+        {
+          "id": "onc-v3",
+          "name": "Visit 3",
+          "targetDay": 28,
+          "windowBefore": 3,
+          "windowAfter": 3
+        },
+        {
+          "id": "onc-v4",
+          "name": "Visit 4",
+          "targetDay": 56,
+          "windowBefore": 5,
+          "windowAfter": 5
+        },
+        {
+          "id": "onc-v5",
+          "name": "Visit 5",
+          "targetDay": 84,
+          "windowBefore": 7,
+          "windowAfter": 7
+        }
+      ]
+    },
+    {
+      "id": "card-204",
+      "name": "CARD-204",
+      "therapeuticArea": "Cardiology",
+      "visits": [
+        {
+          "id": "card-v1",
+          "name": "Visit 1",
+          "targetDay": 0,
+          "windowBefore": 0,
+          "windowAfter": 0
+        },
+        {
+          "id": "card-v2",
+          "name": "Visit 2",
+          "targetDay": 7,
+          "windowBefore": 0,
+          "windowAfter": 2
+        },
+        {
+          "id": "card-v3",
+          "name": "Visit 3",
+          "targetDay": 30,
+          "windowBefore": 3,
+          "windowAfter": 3
+        },
+        {
+          "id": "card-v4",
+          "name": "Visit 4",
+          "targetDay": 90,
+          "windowBefore": 7,
+          "windowAfter": 7
+        }
+      ]
+    },
+    {
+      "id": "derm-310",
+      "name": "DERM-310",
+      "therapeuticArea": "Dermatology",
+      "visits": [
+        {
+          "id": "derm-v1",
+          "name": "Visit 1",
+          "targetDay": 0,
+          "windowBefore": 0,
+          "windowAfter": 0
+        },
+        {
+          "id": "derm-v2",
+          "name": "Visit 2",
+          "targetDay": 14,
+          "windowBefore": 2,
+          "windowAfter": 2
+        },
+        {
+          "id": "derm-v3",
+          "name": "Visit 3",
+          "targetDay": 28,
+          "windowBefore": 3,
+          "windowAfter": 3
+        },
+        {
+          "id": "derm-v4",
+          "name": "Visit 4",
+          "targetDay": 42,
+          "windowBefore": 3,
+          "windowAfter": 3
+        },
+        {
+          "id": "derm-v5",
+          "name": "Visit 5",
+          "targetDay": 70,
+          "windowBefore": 5,
+          "windowAfter": 5
+        },
+        {
+          "id": "derm-v6",
+          "name": "Visit 6",
+          "targetDay": 98,
+          "windowBefore": 7,
+          "windowAfter": 7
+        }
+      ]
+    }
+  ],
+  "participants": [
+    {
+      "id": "P-0001",
+      "name": "Amara Okafor",
+      "studyId": "onc-101",
+      "day0Date": "2026-11-21",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-11-21"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": [
+        {
+          "id": "N-0001-1",
+          "text": "Prefers morning appointments. Booked 7 Dec, 9:00.",
+          "createdAt": "2026-12-03T11:20:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "P-0002",
+      "name": "Daniel Reyes",
+      "studyId": "card-204",
+      "day0Date": "2026-11-19",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-11-19"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-11-26"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0003",
+      "name": "Mei-Ling Chen",
+      "studyId": "derm-310",
+      "day0Date": "2026-11-19",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-11-19"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0003-1",
+          "description": "Injection site reaction",
+          "severity": "mild",
+          "isOpen": true
+        }
+      ],
+      "notes": [
+        {
+          "id": "N-0003-1",
+          "text": "Left voicemail about missed Visit 2. Will try again Monday.",
+          "createdAt": "2026-12-05T10:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "P-0004",
+      "name": "Tomasz Nowak",
+      "studyId": "onc-101",
+      "day0Date": "2026-10-29",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-10-29"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-11-16"
+        },
+        {
+          "visitId": "onc-v3",
+          "completedDate": "2026-11-27"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": [
+        {
+          "id": "N-0004-1",
+          "text": "Visit 2 done 2 days late (transport issue). Deviation reported.",
+          "createdAt": "2026-11-16T15:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "P-0005",
+      "name": "Fatima Al-Sayed",
+      "studyId": "card-204",
+      "day0Date": "2026-11-29",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-11-29"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0006",
+      "name": "Lucas Moreau",
+      "studyId": "derm-310",
+      "day0Date": "2026-10-07",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-10-07"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-10-22"
+        },
+        {
+          "visitId": "derm-v3",
+          "completedDate": "2026-11-03"
+        },
+        {
+          "visitId": "derm-v4",
+          "completedDate": "2026-11-20"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0007",
+      "name": "Grace Thompson",
+      "studyId": "onc-101",
+      "day0Date": "2026-11-03",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-11-03"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-11-19"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0007-1",
+          "description": "Grade 2 nausea",
+          "severity": "moderate",
+          "isOpen": true
+        },
+        {
+          "id": "AE-0007-2",
+          "description": "Fatigue",
+          "severity": "mild",
+          "isOpen": false
+        }
+      ],
+      "notes": [
+        {
+          "id": "N-0007-1",
+          "text": "Nausea improving with ondansetron per PI.",
+          "createdAt": "2026-11-28T14:02:00.000Z"
+        },
+        {
+          "id": "N-0007-2",
+          "text": "Called twice re: Visit 3, no answer. Emailed caregiver.",
+          "createdAt": "2026-12-04T09:40:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "P-0008",
+      "name": "Arjun Mehta",
+      "studyId": "card-204",
+      "day0Date": "2026-08-12",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-08-12"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-08-22"
+        },
+        {
+          "visitId": "card-v3",
+          "completedDate": "2026-09-12"
+        },
+        {
+          "visitId": "card-v4",
+          "completedDate": "2026-11-14"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0009",
+      "name": "Sofia Lindqvist",
+      "studyId": "derm-310",
+      "day0Date": "2026-11-10",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-11-10"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-11-22"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0010",
+      "name": "Kwame Mensah",
+      "studyId": "onc-101",
+      "day0Date": "2026-12-07",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-12-07"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0011",
+      "name": "Isabella Rossi",
+      "studyId": "card-204",
+      "day0Date": "2026-09-13",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-09-13"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-09-21"
+        },
+        {
+          "visitId": "card-v3",
+          "completedDate": "2026-10-19"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0011-1",
+          "description": "Dizziness on standing",
+          "severity": "moderate",
+          "isOpen": true
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P-0012",
+      "name": "Hiroshi Tanaka",
+      "studyId": "derm-310",
+      "day0Date": "2026-11-18",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-11-18"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-12-03"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0013",
+      "name": "Olivia Bennett",
+      "studyId": "onc-101",
+      "day0Date": "2026-10-12",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-10-12"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-10-27"
+        },
+        {
+          "visitId": "onc-v3",
+          "completedDate": "2026-11-11"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0014",
+      "name": "Mateo Fernández",
+      "studyId": "card-204",
+      "day0Date": "2026-10-29",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-10-29"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-11-07"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0014-1",
+          "description": "Peripheral oedema",
+          "severity": "moderate",
+          "isOpen": true
+        }
+      ],
+      "notes": [
+        {
+          "id": "N-0014-1",
+          "text": "Travelling until 10 Dec. Discuss with PI whether to report deviation.",
+          "createdAt": "2026-12-01T16:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "P-0015",
+      "name": "Ngozi Adeyemi",
+      "studyId": "derm-310",
+      "day0Date": "2026-10-24",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-10-24"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-11-08"
+        },
+        {
+          "visitId": "derm-v3",
+          "completedDate": "2026-11-24"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0016",
+      "name": "Ethan Walsh",
+      "studyId": "onc-101",
+      "day0Date": "2026-11-14",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-11-14"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-11-29"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0017",
+      "name": "Priya Raman",
+      "studyId": "card-204",
+      "day0Date": "2026-10-06",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-10-06"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-10-15"
+        },
+        {
+          "visitId": "card-v3",
+          "completedDate": "2026-11-02"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0018",
+      "name": "Jonas Becker",
+      "studyId": "derm-310",
+      "day0Date": "2026-10-21",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-10-21"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-11-05"
+        },
+        {
+          "visitId": "derm-v3",
+          "completedDate": "2026-11-14"
+        },
+        {
+          "visitId": "derm-v4",
+          "completedDate": "2026-12-02"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0019",
+      "name": "Chloe Martin",
+      "studyId": "onc-101",
+      "day0Date": "2026-09-20",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-09-20"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-10-05"
+        },
+        {
+          "visitId": "onc-v3",
+          "completedDate": "2026-10-18"
+        },
+        {
+          "visitId": "onc-v4",
+          "completedDate": "2026-11-11"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0019-1",
+          "description": "Neutropenia (grade 3)",
+          "severity": "severe",
+          "isOpen": true
+        }
+      ],
+      "notes": [
+        {
+          "id": "N-0019-1",
+          "text": "Dose held after Visit 4 labs, per PI.",
+          "createdAt": "2026-11-20T08:30:00.000Z"
+        },
+        {
+          "id": "N-0019-2",
+          "text": "Repeat CBC normal. Dose resumed.",
+          "createdAt": "2026-11-27T13:10:00.000Z"
+        },
+        {
+          "id": "N-0019-3",
+          "text": "Reminder sent for Visit 5.",
+          "createdAt": "2026-12-02T10:05:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "P-0020",
+      "name": "Samuel Osei",
+      "studyId": "card-204",
+      "day0Date": "2026-12-03",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-12-03"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0021",
+      "name": "Ana Costa",
+      "studyId": "derm-310",
+      "day0Date": "2026-08-19",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-08-19"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-08-31"
+        },
+        {
+          "visitId": "derm-v3",
+          "completedDate": "2026-09-14"
+        },
+        {
+          "visitId": "derm-v4",
+          "completedDate": "2026-09-27"
+        },
+        {
+          "visitId": "derm-v5",
+          "completedDate": "2026-11-01"
+        },
+        {
+          "visitId": "derm-v6",
+          "completedDate": "2026-11-24"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0022",
+      "name": "Liam O’Connor",
+      "studyId": "onc-101",
+      "day0Date": "2026-10-06",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-10-06"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-10-18"
+        },
+        {
+          "visitId": "onc-v3",
+          "completedDate": "2026-10-31"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0022-1",
+          "description": "Peripheral neuropathy, fingertips",
+          "severity": "mild",
+          "isOpen": true
+        }
+      ],
+      "notes": [
+        {
+          "id": "N-0022-1",
+          "text": "Rescheduled Visit 4 twice; needs a call first thing.",
+          "createdAt": "2026-12-06T17:25:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "P-0023",
+      "name": "Yara Haddad",
+      "studyId": "card-204",
+      "day0Date": "2026-11-04",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-11-04"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-11-13"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": [
+        {
+          "id": "N-0023-1",
+          "text": "Confirmed Visit 3 for 7 Dec, last day of window.",
+          "createdAt": "2026-12-04T12:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "P-0024",
+      "name": "Noah Kim",
+      "studyId": "derm-310",
+      "day0Date": "2026-11-06",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-11-06"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-11-18"
+        },
+        {
+          "visitId": "derm-v3",
+          "completedDate": "2026-12-03"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0024-1",
+          "description": "Contact dermatitis",
+          "severity": "mild",
+          "isOpen": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P-0025",
+      "name": "Elena Petrova",
+      "studyId": "onc-101",
+      "day0Date": "2026-10-06",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-10-06"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-10-21"
+        },
+        {
+          "visitId": "onc-v3",
+          "completedDate": "2026-11-01"
+        },
+        {
+          "visitId": "onc-v4",
+          "completedDate": "2026-12-03"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0026",
+      "name": "Marcus Johnson",
+      "studyId": "card-204",
+      "day0Date": "2026-11-24",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-11-24"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-12-01"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0027",
+      "name": "Aisha Bello",
+      "studyId": "derm-310",
+      "day0Date": "2026-09-14",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-09-14"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-09-27"
+        },
+        {
+          "visitId": "derm-v3",
+          "completedDate": "2026-10-15"
+        },
+        {
+          "visitId": "derm-v4",
+          "completedDate": "2026-10-26"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0027-1",
+          "description": "Pruritus",
+          "severity": "mild",
+          "isOpen": true
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P-0028",
+      "name": "Oliver Smith",
+      "studyId": "onc-101",
+      "day0Date": "2026-08-28",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-08-28"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-09-12"
+        },
+        {
+          "visitId": "onc-v3",
+          "completedDate": "2026-09-27"
+        },
+        {
+          "visitId": "onc-v4",
+          "completedDate": "2026-10-26"
+        },
+        {
+          "visitId": "onc-v5",
+          "completedDate": "2026-11-17"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": [
+        {
+          "id": "N-0028-1",
+          "text": "Completed all study visits. Close-out letter sent.",
+          "createdAt": "2026-11-18T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "P-0029",
+      "name": "Valentina Cruz",
+      "studyId": "card-204",
+      "day0Date": "2026-10-18",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-10-18"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-10-25"
+        },
+        {
+          "visitId": "card-v3",
+          "completedDate": "2026-11-15"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0030",
+      "name": "Ravi Patel",
+      "studyId": "derm-310",
+      "day0Date": "2026-09-07",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-09-07"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-09-23"
+        },
+        {
+          "visitId": "derm-v3",
+          "completedDate": "2026-10-07"
+        },
+        {
+          "visitId": "derm-v4",
+          "completedDate": "2026-10-18"
+        },
+        {
+          "visitId": "derm-v5",
+          "completedDate": "2026-11-13"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0030-1",
+          "description": "Headache",
+          "severity": "mild",
+          "isOpen": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P-0031",
+      "name": "Hannah Fischer",
+      "studyId": "onc-101",
+      "day0Date": "2026-11-20",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-11-20"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-12-02"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0031-1",
+          "description": "Mouth ulcers",
+          "severity": "moderate",
+          "isOpen": true
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P-0032",
+      "name": "Diego Alvarez",
+      "studyId": "card-204",
+      "day0Date": "2026-10-25",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-10-25"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-11-03"
+        },
+        {
+          "visitId": "card-v3",
+          "completedDate": "2026-11-24"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0033",
+      "name": "Leila Karimi",
+      "studyId": "derm-310",
+      "day0Date": "2026-09-18",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-09-18"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-10-01"
+        },
+        {
+          "visitId": "derm-v3",
+          "completedDate": "2026-10-18"
+        },
+        {
+          "visitId": "derm-v4",
+          "completedDate": "2026-11-02"
+        },
+        {
+          "visitId": "derm-v5",
+          "completedDate": "2026-11-28"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0034",
+      "name": "Benjamin Carter",
+      "studyId": "onc-101",
+      "day0Date": "2026-11-01",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-11-01"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-11-15"
+        },
+        {
+          "visitId": "onc-v3",
+          "completedDate": "2026-11-28"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0035",
+      "name": "Zainab Yusuf",
+      "studyId": "card-204",
+      "day0Date": "2026-09-19",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-09-19"
+        },
+        {
+          "visitId": "card-v2",
+          "completedDate": "2026-09-28"
+        },
+        {
+          "visitId": "card-v3",
+          "completedDate": "2026-10-16"
+        }
+      ],
+      "adverseEvents": [
+        {
+          "id": "AE-0035-1",
+          "description": "Palpitations",
+          "severity": "moderate",
+          "isOpen": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P-0036",
+      "name": "Erik Johansson",
+      "studyId": "derm-310",
+      "day0Date": "2026-11-30",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-11-30"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0037",
+      "name": "Camila Souza",
+      "studyId": "onc-101",
+      "day0Date": "2026-09-23",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-09-23"
+        },
+        {
+          "visitId": "onc-v2",
+          "completedDate": "2026-10-07"
+        },
+        {
+          "visitId": "onc-v3",
+          "completedDate": "2026-10-26"
+        },
+        {
+          "visitId": "onc-v4",
+          "completedDate": "2026-11-23"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0038",
+      "name": "Thabo Nkosi",
+      "studyId": "card-204",
+      "day0Date": "2026-12-07",
+      "completedVisits": [
+        {
+          "visitId": "card-v1",
+          "completedDate": "2026-12-07"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0039",
+      "name": "Julia Kowalski",
+      "studyId": "derm-310",
+      "day0Date": "2026-11-03",
+      "completedVisits": [
+        {
+          "visitId": "derm-v1",
+          "completedDate": "2026-11-03"
+        },
+        {
+          "visitId": "derm-v2",
+          "completedDate": "2026-11-15"
+        },
+        {
+          "visitId": "derm-v3",
+          "completedDate": "2026-11-30"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    },
+    {
+      "id": "P-0040",
+      "name": "Rahul Nair",
+      "studyId": "onc-101",
+      "day0Date": "2026-11-26",
+      "completedVisits": [
+        {
+          "visitId": "onc-v1",
+          "completedDate": "2026-11-26"
+        }
+      ],
+      "adverseEvents": [],
+      "notes": []
+    }
+  ]
+}

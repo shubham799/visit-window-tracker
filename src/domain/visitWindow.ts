@@ -52,10 +52,17 @@ export type OpenVisit = {
   window: VisitWindow
 }
 
-/** The earliest (by target day) visit not yet completed, or null if all are done. */
-export function getNextOpenVisit(participant: Participant, today: IsoDate): OpenVisit | null {
+/**
+ * The earliest (by target day) visit in the schedule not yet completed,
+ * or null if all are done. `schedule` is the participant's study visits.
+ */
+export function getNextOpenVisit(
+  participant: Participant,
+  schedule: VisitDefinition[],
+  today: IsoDate,
+): OpenVisit | null {
   const completedIds = new Set(participant.completedVisits.map((c) => c.visitId))
-  const next = [...participant.visits]
+  const next = [...schedule]
     .sort((a, b) => a.targetDay - b.targetDay)
     .find((visit) => !completedIds.has(visit.id))
   if (!next) return null
@@ -81,8 +88,12 @@ const ALL_COMPLETED = 3 * BAND
  * Overdue (longest overdue first) < due (soonest-closing window first)
  * < upcoming (soonest-opening window first) < all visits completed.
  */
-export function getParticipantUrgency(participant: Participant, today: IsoDate): number {
-  const next = getNextOpenVisit(participant, today)
+export function getParticipantUrgency(
+  participant: Participant,
+  schedule: VisitDefinition[],
+  today: IsoDate,
+): number {
+  const next = getNextOpenVisit(participant, schedule, today)
   if (!next) return ALL_COMPLETED
 
   const { windowStart, windowEnd } = next.window

@@ -119,3 +119,15 @@ flows (filtering, empty/error states, completing a visit).
 what the user sees rather than implementation details.
 
 **Tradeoff:** Not full coverage within the time limit; no end-to-end tests.
+
+## 10. Fixed demo date and normalized seed data
+
+**Decision:** The app uses a fixed `DEMO_TODAY`, and each study's visit
+schedule is stored once and referenced by participants.
+
+**Why:** A fixed date keeps the demo data meaningful whenever it's opened.
+Storing the schedule once mirrors how protocols work (one schedule per
+study) and avoids duplicated data.
+
+**Tradeoff:** The app doesn't use the real current date. In production,
+"today" would come from the system clock.

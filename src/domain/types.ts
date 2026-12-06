@@ -4,6 +4,10 @@ export type IsoDate = string
 export type Study = {
   id: string
   name: string // e.g. "ONC-101"
+  therapeuticArea: string // e.g. "Oncology"
+  // The protocol's visit schedule, stored once per study. Every participant
+  // in the study follows it, counted from their own Day 0.
+  visits: VisitDefinition[]
 }
 
 export type VisitDefinition = {
@@ -39,7 +43,6 @@ export type Participant = {
   name: string
   studyId: string
   day0Date: IsoDate
-  visits: VisitDefinition[]
   completedVisits: CompletedVisit[]
   adverseEvents: AdverseEvent[]
   notes: Note[]
