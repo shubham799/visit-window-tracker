@@ -131,3 +131,25 @@ study) and avoids duplicated data.
 
 **Tradeoff:** The app doesn't use the real current date. In production,
 "today" would come from the system clock.
+
+## 11. Async state as a discriminated union
+
+**Decision:** `useAsync` stores state as one of `loading | error | success`
+rather than separate `isLoading`, `error` and `data` variables.
+
+**Why:** Impossible combinations (e.g. loading and error at the same time)
+can't happen, and TypeScript forces components to handle every case,
+which makes loading and error states hard to forget.
+
+**Tradeoff:** No caching or background refresh; every page visit refetches.
+
+## 12. Container and presentational components
+
+**Decision:** `DashboardPage` fetches data and owns state; `SummaryCards`,
+`FilterBar` and the table/cards only receive props.
+
+**Why:** Data flow is easy to follow (one place talks to hooks), and the
+display components are simple to test and reuse.
+
+**Tradeoff:** Some prop passing. Fine at this size; I'd reconsider with
+deeper component trees.

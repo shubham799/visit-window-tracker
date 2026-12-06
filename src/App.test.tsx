@@ -1,16 +1,10 @@
-import { render, screen } from '@testing-library/react'
-import { createMemoryRouter, RouterProvider } from 'react-router'
+import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { routes } from './routes'
-
-function renderAt(path: string) {
-  const router = createMemoryRouter(routes, { initialEntries: [path] })
-  render(<RouterProvider router={router} />)
-}
+import { renderRoute } from './test/renderRoute'
 
 describe('App', () => {
   it('renders the dashboard at /', () => {
-    renderAt('/')
-    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeInTheDocument()
+    renderRoute('/')
+    expect(screen.getByRole('heading', { name: 'Participants' })).toBeInTheDocument()
   })
 })
