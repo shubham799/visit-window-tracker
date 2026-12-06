@@ -2,7 +2,7 @@
 
 A small web app that helps a clinical research coordinator see which participants need attention today, and why.
 
-Live demo: [LIVE_URL]
+Live demo: https://visit-window-tracker.vercel.app/
 
 ## Getting started
 
@@ -119,7 +119,7 @@ Not tested: end-to-end runs in a real browser, real screen readers, and `usePart
 - Text, form field borders and focus outlines meet WCAG AA contrast. Status is always shown in words, never by color alone.
 - The loading animation respects reduced-motion settings. Buttons and fields are at least 44px tall on mobile.
 
-Lighthouse: [LIGHTHOUSE_SCORES]
+Lighthouse (live site): Performance 100, Accessibility 100, Best Practices 100, SEO 82.
 
 ## Assumptions and tradeoffs
 
