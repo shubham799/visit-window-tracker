@@ -28,12 +28,17 @@ export function VisitTimeline({ visits, onMarkCompleted }: VisitTimelineProps) {
         <li
           key={visit.id}
           id={visitItemId(visit.id)}
+          // Named by its heading, so focus landing here (after completing a
+          // visit) announces which visit it is.
+          aria-labelledby={`${visitItemId(visit.id)}-name`}
           tabIndex={-1}
           className="rounded-lg border border-slate-200 bg-white p-4 focus:outline-2 focus:outline-blue-600"
         >
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h3 className="font-semibold">{visit.name}</h3>
+              <h3 id={`${visitItemId(visit.id)}-name`} className="font-semibold">
+                {visit.name}
+              </h3>
               <p className="text-sm text-slate-600">
                 Day {visit.targetDay} · target <DateText date={window.targetDate} />
               </p>

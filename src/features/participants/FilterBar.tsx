@@ -34,7 +34,11 @@ const controlClass =
 
 export function FilterBar(props: FilterBarProps) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:items-end">
+    <div
+      role="search"
+      aria-label="Filter participants"
+      className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_auto] lg:items-end"
+    >
       <div>
         <label htmlFor="filter-search" className={labelClass}>
           Search

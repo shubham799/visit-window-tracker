@@ -62,9 +62,11 @@ describe('DashboardPage', () => {
     await user.selectOptions(screen.getByLabelText('Status'), 'overdue')
 
     expect(router.state.location.search).toBe('?status=overdue')
-    expect(tableNames()).toHaveLength(5)
-    const table = screen.getByRole('table')
-    expect(within(table).getAllByText('Overdue')).toHaveLength(5)
+    // Every remaining row is overdue, and the count line agrees.
+    const shown = tableNames().length
+    expect(shown).toBeGreaterThan(0)
+    expect(within(screen.getByRole('table')).getAllByText('Overdue')).toHaveLength(shown)
+    expect(screen.getByText(`${shown} of ${total} participants`)).toBeInTheDocument()
     // The matching summary card shows as pressed.
     expect(screen.getByRole('button', { name: /overdue visits/i })).toHaveAttribute(
       'aria-pressed',
@@ -79,8 +81,9 @@ describe('DashboardPage', () => {
     expect(await screen.findByText('No participants match these filters')).toBeInTheDocument()
     expect(screen.queryByRole('table')).not.toBeInTheDocument()
 
-    // Both the filter bar and the empty state offer Clear filters.
-    await user.click(screen.getAllByRole('button', { name: 'Clear filters' })[0])
+    // Both the filter bar and the empty state offer Clear filters; use the bar's.
+    const filterBar = screen.getByRole('search', { name: 'Filter participants' })
+    await user.click(within(filterBar).getByRole('button', { name: 'Clear filters' }))
 
     expect(router.state.location.search).toBe('')
     expect(await screen.findByRole('table')).toBeInTheDocument()

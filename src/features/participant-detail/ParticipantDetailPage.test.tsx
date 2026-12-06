@@ -42,7 +42,7 @@ async function renderAmara() {
 }
 
 function visitItem(name: string) {
-  return screen.getByRole('heading', { level: 3, name }).closest('li')!
+  return screen.getByRole('listitem', { name })
 }
 
 describe('ParticipantDetailPage', () => {
@@ -129,6 +129,25 @@ describe('ParticipantDetailPage', () => {
     await user.type(input, '2026-12-08')
     expect(dialog).toHaveTextContent("The visit date can't be in the future.")
     expect(within(dialog).getByRole('button', { name: 'Save' })).toBeDisabled()
+  })
+
+  it('records an out-of-window visit as a deviation', async () => {
+    const user = userEvent.setup()
+    vi.mocked(completeVisit).mockImplementation(async (_id, visitId, completedDate) => ({
+      ...structuredClone(AMARA),
+      completedVisits: [...AMARA.completedVisits, { visitId, completedDate }],
+    }))
+    await renderAmara()
+
+    await user.click(screen.getByRole('button', { name: 'Mark Visit 2 completed' }))
+    const input = within(screen.getByRole('dialog')).getByLabelText('Visit date')
+    await user.clear(input)
+    await user.type(input, '2026-12-01') // window is 3–7 Dec
+    await user.click(screen.getByRole('button', { name: 'Save' }))
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    expect(within(visitItem('Visit 2')).getByText('Completed (out of window)')).toBeInTheDocument()
+    expect(screen.getByText('Visit 2 recorded out of window, as a deviation.')).toBeInTheDocument()
   })
 
   it('keeps the dialog open with the chosen date when saving fails', async () => {
